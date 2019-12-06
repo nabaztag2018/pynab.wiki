@@ -1,4 +1,3 @@
-# Reconnaissance vocale (expert)
 
 Pour déclencher un nouveau service comme la qualité de l’air par la voix, il est nécessaire :
 d’adapter le modèle de reconnaissance vocale (ASR) afin de lui permettre de reconnaître les nouvelles phrases ;
