@@ -88,19 +88,19 @@ Il faut ensuite redémarrer nabd pour qu’il charge les nouveaux modèles (ASR 
 
 Il suffit d’ajouter une fonction process_nabd_packet qui traite les paquets de type "asr_event" avec la bonne valeur dans ["nlu"]["intent"].
 
-`    async def process_nabd_packet(self, packet):`
+`    async def process_nabd_packet(self, packet):
 
-        `if (`
+        if (
 
-            `packet["type"] == "asr_event"`
+            packet["type"] == "asr_event"
 
-            `and packet["nlu"]["intent"] == "airquality_forecast"`
+            and packet["nlu"]["intent"] == "airquality_forecast"
 
-        `):`
+        ):
 
-            `now = datetime.datetime.now(datetime.timezone.utc)`
+            now = datetime.datetime.now(datetime.timezone.utc)
 
-            `expiration = now + datetime.timedelta(minutes=1)`
+            expiration = now + datetime.timedelta(minutes=1)
 
-            `self.perform(expiration, "today")`
+            self.perform(expiration, "today")`
 
