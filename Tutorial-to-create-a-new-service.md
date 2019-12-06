@@ -17,3 +17,31 @@ Copy urls.py and the template directory from nabairqualityd (you need to modify 
 
 You also need to put `NABAZTAG_SERVICE_PRIORITY = 7` in __init__.py and finally to add YourNewServiced in the INSTALLED_APPS section of nabweb/settings.py ()
 
+You're now ready to develop your own service.
+
+# New service developpement
+
+## Data
+
+All the persistent data (whether they are configurable by the user or you just use them in your service) needs to be in models.py
+
+## Service
+
+YourNewServiced.py is where all the action takes place. Lets explore this VIP script:
+
+`__init__` : this where the variables get their default values
+`get_config` : get_config is called at boot and everytime new data are sent by the HTML interface. (pourquoi on retourne info si la config a changé)
+
+`update_next` : pas bien compris
+
+`compute_next` : this is where you tell the system how often you want to update the displayed information (in the example, every hour)
+
+`perform` : perform is called whenever the system wants you to update the data or if a voice command is triggered.In this example the data are updated and two messages are sent to the main process (nabd), one with a LED animation, the other with a sound to be played. 
+
+`update_airquality` : this is where you update the data (you can use an external library if needed)
+
+
+process_nabd_packet
+
+
+
