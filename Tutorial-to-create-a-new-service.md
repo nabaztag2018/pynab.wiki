@@ -1,14 +1,14 @@
 
-This tutorial is based on the nabairquality service to show you how to create a service that will display visual message on the rabbit as well as play a sound when triggered by a voice command. I'll also show you how to configure the service on the admin page.
+This tutorial is based on the nabairquality service to show you how to create a service that will display visual messages on the rabbit as well as play a sound when triggered by a voice command. I'll also show you how to configure the service on the admin page.
 
 
-# Step 1 : create the django app
+# Create the django app
 
 `source venv/bin/activate`
 
 `python manage.py startapp YourNewServiced`
 
-# Step 2 : a few magic things to perform
+# A few magic things to perform
 
 Copy urls.py and the template directory from nabairqualityd (you need to modify the service name inside the directory).
 
@@ -19,7 +19,7 @@ You also need to put `NABAZTAG_SERVICE_PRIORITY = 7` in __init__.py and finally 
 
 You're now ready to develop your own service.
 
-# New service developpement
+# New service development
 
 ## Data
 
@@ -44,7 +44,7 @@ YourNewServiced.py is where all the action takes place. Lets explore this VIP sc
 
 ## sounds directory
 
-Put here all the sounds you need. You need to put them in the correct language directory (fr_FR for example) if the sound is spoken in. specific language
+Put here all the sounds you need. You need to put them in the correct language directory (fr_FR for example) if the sound is spoken in a specific language
 
 ## nlu
 
@@ -81,7 +81,7 @@ To test your code and see all the potential errors, it's easier to launch it fir
 `sudo systemctl start nabairqualityd`
 `sudo venv/bin/python -m <YourNewServiced.YourNewServiced`
 
-(Ajouter les tests unitaires)
+You can also add Unit tests (à développer)
 
 
 
