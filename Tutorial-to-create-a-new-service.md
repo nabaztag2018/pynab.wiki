@@ -50,7 +50,7 @@ Put here all the sounds you need. You need to put them in the correct language d
 
 This where you tell the voice recognition engine how your service will be activated. For example, in nabairquailityd, the following sentence spoken to the Nabaztag will trigger the service : _"give me an air quality bulletin"_
 
-You can check [the following page](EEEE) for more details.
+You can check [the following page](https://github.com/nabaztag2018/pynab/wiki/Reconnaissance-vocale-(expert)) for more details.
 
 ## settings.html (in template)
 
