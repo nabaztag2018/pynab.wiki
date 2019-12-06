@@ -50,6 +50,8 @@ Put here all the sounds you need. You need to put them in the correct language d
 
 This where you tell the voice recognition engine how your service will be activated. For example, in nabairquailityd, the following sentence spoken to the Nabaztag will trigger the service : _"give me an air quality bulletin"_
 
+You can check the dedicated page for more details.
+
 ## settings.html (in template)
 
 This is the HTML interface for your service. You need to adapt it to your data model and use the same variable name as in the models.py file.
