@@ -4,6 +4,7 @@ This tutorial is based on the nabairquality service to show you how to create a 
 # Step 1 : create the django app
 
 `source venv/bin/activate`
+
 `python manage.py startapp nabairqualityd`
 
 
