@@ -25,7 +25,7 @@ You're now ready to develop your own service.
 
 All the persistent data (whether they are configurable by the user or you just use them in your service) needs to be in models.py
 
-## Service
+## YourNewServiced.py
 
 YourNewServiced.py is where all the action takes place. Lets explore this VIP script:
 
@@ -40,8 +40,49 @@ YourNewServiced.py is where all the action takes place. Lets explore this VIP sc
 
 `update_airquality` : this is where you update the data (you can use an external library if needed)
 
+`process_nabd_packet` : this method is used to process the voice command. See Nlu below.
 
-process_nabd_packet
+## sounds directory
+
+Put here all the sounds you need. You need to put them in the correct language directory (fr_FR for example) if the sound is spoken in. specific language
+
+## nlu
+
+This where you tell the voice recognition engine how your service will be activated. For example, in nabairquailityd, the following sentence spoken to the Nabaztag will trigger the service : _"give me an air quality bulletin"_
+
+## settings.html (in template)
+
+This is the HTML interface for your service. You need to adapt it to your data model and use the same variable name as in the models.py file.
+
+## views.py
+
+This where you process the configuration data in the "post" method (you don't need to change anything in the "put" method).
+
+# Migrations, update and reboot
+
+Once you've done everything, you need to perform a few actions to tell Django to update the database and to install the different scripts.
+
+(YourNewService.service : you can modify the nabairquailityd.service, it tells systemctl how to launch your service at boot)
+
+You can also clean up your code with black : ./venv/bin/black -l 79 -t py37 <YourNewServided>/*.py
+
+`python manage.py makemigrations`
+`python manage.py migrate`
+`sudo service nabweb restart`
+`sudo cp <YourNewService.service> /lib/systemd/system/`
+`sudo systemctl enable nabairqualityd.service`
+`sudo systemctl start nabairqualityd`
+`sudo reboot`
+ 
+# How to test your service
+
+To test your code and see all the potential errors, it's easier to launch it first with the command line (you need to stop the service before) :
+
+`sudo systemctl start nabairqualityd`
+`sudo venv/bin/python -m <YourNewServiced.YourNewServiced`
+
+(Ajouter les tests unitaires)
+
 
 
 
