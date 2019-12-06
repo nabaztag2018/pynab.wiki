@@ -66,14 +66,13 @@ utterances:
 
 Tous les fichiers intent sont combinés en un modèle unique, chargé par nabd. Pour mettre à jour ce modèle :
 
-`    cd /home/pi/pynab`
-    `venv/bin/python -m snips_nlu generate-dataset en */nlu/intent_en.yaml > nabd/nlu/nlu_dataset_en.json`
-    `rm -rf nabd/nlu/engine_fr`
-    `venv/bin/snips-nlu train nabd/nlu/nlu_dataset_fr.json nabd/nlu/engine_fr`
-
-    `venv/bin/python -m snips_nlu generate-dataset fr */nlu/intent_fr.yaml > nabd/nlu/nlu_dataset_fr.json`
-    `rm -rf nabd/nlu/engine_en`
-    `venv/bin/snips-nlu train nabd/nlu/nlu_dataset_en.json nabd/nlu/engine_en`
+`cd /home/pi/pynab`
+`venv/bin/python -m snips_nlu generate-dataset en */nlu/intent_en.yaml > nabd/nlu/nlu_dataset_en.json`
+`rm -rf nabd/nlu/engine_fr`
+`venv/bin/snips-nlu train nabd/nlu/nlu_dataset_fr.json nabd/nlu/engine_fr`
+`venv/bin/python -m snips_nlu generate-dataset fr */nlu/intent_fr.yaml > nabd/nlu/nlu_dataset_fr.json`
+`rm -rf nabd/nlu/engine_en`
+`venv/bin/snips-nlu train nabd/nlu/nlu_dataset_en.json nabd/nlu/engine_en`
 
 Il faut ensuite redémarrer nabd pour qu’il charge les nouveaux modèles (ASR & NLU).
 
