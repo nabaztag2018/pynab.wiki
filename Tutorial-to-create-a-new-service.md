@@ -88,7 +88,7 @@ To test your code and see all the potential errors, it's easier to launch it fir
 
 `sudo systemctl stop YourNewServiced`
 
-`sudo venv/bin/python -m <YourNewServiced.YourNewServiced`
+`sudo venv/bin/python -m YourNewServiced.YourNewServiced`
 
 
 You can also add Unit tests (à développer)
