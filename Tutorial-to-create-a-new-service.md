@@ -69,18 +69,24 @@ Once you've done everything, you need to perform a few actions to tell Django to
 You can also clean up your code with black : ./venv/bin/black -l 79 -t py37 <YourNewServided>/*.py
 
 `python manage.py makemigrations`
+
 `python manage.py migrate`
+
 `sudo service nabweb restart`
+
 `sudo cp <YourNewService.service> /lib/systemd/system/`
-`sudo systemctl enable nabairqualityd.service`
-`sudo systemctl start nabairqualityd`
+
+`sudo systemctl enable YourNewService.service`
+
+`sudo systemctl start YourNewService`
+
 `sudo reboot`
  
 # How to test your service
 
 To test your code and see all the potential errors, it's easier to launch it first with the command line (you need to stop the service before) :
 
-`sudo systemctl start nabairqualityd`
+`sudo systemctl stop YourNewServiced`
 `sudo venv/bin/python -m <YourNewServiced.YourNewServiced`
 
 You can also add Unit tests (à développer)
