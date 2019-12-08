@@ -87,7 +87,9 @@ You can also clean up your code with black : ./venv/bin/black -l 79 -t py37 <You
 To test your code and see all the potential errors, it's easier to launch it first with the command line (you need to stop the service before) :
 
 `sudo systemctl stop YourNewServiced`
+
 `sudo venv/bin/python -m <YourNewServiced.YourNewServiced`
+
 
 You can also add Unit tests (à développer)
 
