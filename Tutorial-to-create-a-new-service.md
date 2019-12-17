@@ -29,6 +29,14 @@ All the persistent data (whether they are configurable by the user or you just u
 
 YourNewServiced.py is where all the action takes place. Lets explore this VIP script:
 
+First you have to choose a base class for your service. Currently there are :
+- NabRecurrentService : base class for recurrent services that can be triggered from the websit (or with the voice recognition service)
+- NabInfoService : base class for services that display info (animations) updated on a regular basis and which can be triggered from the website.
+- NabInfoCachedService : base class for an info service which additionally caches the remote info locally, to minimize delay for on-demand performances (voice, website).
+- NabRandomService : Common class for Tai Chi and Surprise.
+
+For nabairqualityd we choose NabInfoCachedService as the service needs to update information gathered from the internet and we don't want to fetch data for every request of the service.
+
 `__init__` : this where the variables get their default values
 `get_config` : get_config is called at boot and everytime new data are sent by the HTML interface. (pourquoi on retourne info si la config a changé)
 
