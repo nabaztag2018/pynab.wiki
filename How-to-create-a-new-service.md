@@ -37,18 +37,30 @@ First you have to choose a base class for your service. Currently there are :
 
 For nabairqualityd we choose NabInfoCachedService as the service needs to update information gathered from the internet and we don't want to fetch data for every request of the service.
 
-`__init__` : this where the variables get their default values
-`get_config` : get_config is called at boot and everytime new data are sent by the HTML interface. (pourquoi on retourne info si la config a changé)
+There are 3 or 4 function to write (the others are common among every services).
 
-`update_next` : pas bien compris
+`next_info_update(self, config)`
+This method is optional, by default information is updated every hour but if you want to change this you need to use this. 
+config is the third element returned by get_config
 
-`compute_next` : this is where you tell the system how often you want to update the displayed information (in the example, every hour)
+`fetch_info_data(self, config)`
+This medthod is used to get data from the internet, it returns info_data (in our example : it returns the air quality index)
 
-`perform` : perform is called whenever the system wants you to update the data or if a voice command is triggered.In this example the data are updated and two messages are sent to the main process (nabd), one with a LED animation, the other with a sound to be played. 
+`get_animation(self, info_data)`
 
-`update_airquality` : this is where you update the data (you can use an external library if needed)
+This methods returns the animation that will be displayed on Nabaztag. Returns None if you don't want anything to be shown.
+info_data is the result of the fetch_info_data call
 
-`process_nabd_packet` : this method is used to process the voice command. See Nlu below.
+`perform_additional(self, expiration, type, info_data, config)`
+
+This on plays an audio message 
+
+config = third element of the get_config triplet
+type = second element of the get_config triplet
+info_data = fetch_info_data return
+
+This method can en with await self.writer.drain()
+
 
 ## sounds directory
 
@@ -99,7 +111,20 @@ To test your code and see all the potential errors, it's easier to launch it fir
 `sudo venv/bin/python -m YourNewServiced.YourNewServiced`
 
 
-You can also add Unit tests (à développer)
+You can also add Unit tests
+
+# Internationalization
+
+Django provides an easy way to translate the texts of your setting.html.
+
+First make sure you used the {% trans "Your texte here"} directive in your html file then :
+
+1. Copy the "locale" directory from elsewhere
+2. Cd to your service directory
+3. django-admin makemessages : this will take every text in your html config and put in in a .po file (in locale directory)
+4. then you can add the translation of your texts
+5. one you're done : django-admin compilemessages and sudo systemctl restart nabweb (to see the changes in the web interface)
+
 
 
 
