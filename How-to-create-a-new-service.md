@@ -1,5 +1,5 @@
 
-This tutorial is based on the nabairquality service to show you how to create a service that will display visual messages on the rabbit as well as play a sound when triggered by a voice command. I'll also show you how to configure the service on the admin page.
+This tutorial is based on the **nabairqualityd** service to show you how to create a service that will display visual messages on the rabbit as well as play a sound when triggered by a voice command. I'll also show you how to configure the service on the admin page.
 
 
 # Create the django app
@@ -15,7 +15,9 @@ Copy urls.py and the template directory from nabairqualityd (you need to modify 
 * urls.py is used to map the "settings" page to ....( Paul ?)
 * the template directory contains the settings.html file that will implement the interface to modify the configuration data
 
-You also need to put `NABAZTAG_SERVICE_PRIORITY = 7` in __init__.py and finally to add YourNewServiced in the INSTALLED_APPS section of nabweb/settings.py ()
+You also need :
+- to put `NABAZTAG_SERVICE_PRIORITY = <int>` (<int> is an integer that will determine the rank of your service) in __init__.py a
+- add YourNewServiced in the INSTALLED_APPS section of nabweb/settings.py ()
 
 You're now ready to develop your own service.
 
