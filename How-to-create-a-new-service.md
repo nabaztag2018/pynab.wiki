@@ -37,29 +37,29 @@ First you have to choose a base class for your service. Currently there are :
 
 For nabairqualityd we choose NabInfoCachedService as the service needs to update information gathered from the internet and we don't want to fetch data for every request of the service.
 
-There are 3 or 4 function to write (the others are common among every services).
+There are 3 or 4 functions to write (the others are common among every services).
 
 `next_info_update(self, config)`
-This method is optional, by default information is updated every hour but if you want to change this you need to use this. 
+This method is optional, by default information is updated every hour but if you want to change it you need to use this. 
 config is the third element returned by get_config
 
 `fetch_info_data(self, config)`
-This medthod is used to get data from the internet, it returns info_data (in our example : it returns the air quality index)
+This method is used to get data from the internet, it returns info_data (in our example : it returns the air quality index)
 
 `get_animation(self, info_data)`
 
-This methods returns the animation that will be displayed on Nabaztag. Returns None if you don't want anything to be shown.
+This methods returns the animation that will be displayed on Nabaztag. Return None if you don't want anything to be shown.
 info_data is the result of the fetch_info_data call
 
 `perform_additional(self, expiration, type, info_data, config)`
 
-This on plays an audio message 
+This method plays an audio message 
 
 config = third element of the get_config triplet
 type = second element of the get_config triplet
 info_data = fetch_info_data return
 
-This method can en with await self.writer.drain()
+This method can end with await self.writer.drain()
 
 
 ## sounds directory
@@ -68,7 +68,7 @@ Put here all the sounds you need. You need to put them in the correct language d
 
 ## nlu
 
-This where you tell the voice recognition engine how your service will be activated. For example, in nabairquailityd, the following sentence spoken to the Nabaztag will trigger the service : _"give me an air quality bulletin"_
+This where you tell the voice recognition engine how your service will be activated. For example, in nabairqualityd, the following sentence spoken to the Nabaztag will trigger the service : _"give me an air quality bulletin"_
 
 You can check [the following page](https://github.com/nabaztag2018/pynab/wiki/Reconnaissance-vocale-(expert)) for more details.
 
@@ -122,7 +122,7 @@ First make sure you used the {% trans "Your texte here"} directive in your html 
 1. Copy the "locale" directory from elsewhere
 2. Cd to your service directory
 3. django-admin makemessages : this will take every text in your html config and put in in a .po file (in locale directory)
-4. then you can add the translation of your texts
+4. add the translation of your texts in the .po files
 5. one you're done : django-admin compilemessages and sudo systemctl restart nabweb (to see the changes in the web interface)
 
 
