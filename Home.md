@@ -1,6 +1,10 @@
 Hello !
 
-A tutorial for creating a new service
+This wiki is a first try to help you in developing new services for Nabaztag.
 
-An expert guide on voice recognition
+You'll find :
 
+* [A tutorial for creating a new service](https://github.com/nabaztag2018/pynab/wiki/How-to-create-a-new-service)
+* [An expert guide on voice recognition](https://github.com/nabaztag2018/pynab/wiki/Reconnaissance-vocale-(expert))
+
+Let us know what you think.
