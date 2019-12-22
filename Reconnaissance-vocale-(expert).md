@@ -4,7 +4,7 @@ Pour déclencher un nouveau service comme la qualité de l’air par la voix, il
 * de définir les phrases possibles pour le modèle de NLU (Natural Language Understanding) ;
 * de modifier le code du service (ici `nabairqualityd.py`) pour répondre aux commandes vocales.
 
-## Adapter le modèle de reconnaissance vocale (en français)
+## Adapter le modèle de reconnaissance vocale
 
 L’adaptation du modèle de reconnaissance vocale est relativement rapide et pourrait éventuellement se faire directement sur le Pi Zero (?). Dans ce tutoriel, nous allons utiliser [Docker](https://github.com/docker/docker.github.io/issues/6910) sur desktop pour cette partie, le reste se faisant directement sur le lapin.
 
@@ -41,11 +41,13 @@ Par exemple il nous faut les nouveaux mots suivants :
     pollué;pɔlɥe
     trop;tʁo
 
-Ensuite, on lance le script `adapt-model.sh` qui fait tout le boulot, en s’appuyant sur [zamia-speech](https://github.com/gooofy/zamia-speech). S’il manque des mots dans le lexique, le script échouera et il est possible de les rajouter et de le relancer.
+Ensuite, on lance le script `adapt-model.sh` avec le paramètre `fr` qui fait tout le boulot, en s’appuyant sur [zamia-speech](https://github.com/gooofy/zamia-speech). S’il manque des mots dans le lexique, le script échouera et il est possible de les rajouter et de le relancer.
+
+    `sh adapt-model.sh fr`
 
 Au final, ce script génère le modèle sous une forme compressée (en .tar.xz). Il s’agit ensuite de le copier sur le lapin dans `/opt/kaldi/model` puis de modifier la configuration dans `nabd/asr.py` pour utiliser ce nouveau modèle.
 
-Le modèle de reconnaissance vocale en anglais est actuellement (novembre 2019) non spécialisé, et ne nécessite pas d’adaptation. Cependant, la performance serait sans doute meilleure si on l’adaptait comme le modèle en français.
+Le modèle de reconnaissance vocale en anglais est spécialisé de la même manière.
 
 ## Ajouter les nouvelles commandes au modèle NLU
 
