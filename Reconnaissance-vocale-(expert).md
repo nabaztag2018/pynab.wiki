@@ -8,9 +8,12 @@ Pour déclencher un nouveau service comme la qualité de l’air par la voix, il
 
 L’adaptation du modèle de reconnaissance vocale est relativement rapide et pourrait éventuellement se faire directement sur le Pi Zero (?). Dans ce tutoriel, nous allons utiliser [Docker](https://github.com/docker/docker.github.io/issues/6910) sur desktop pour cette partie, le reste se faisant directement sur le lapin.
 
-Récupérer le code source de pynab avec git (`git clone https://github.com/nabaztag2018/pynab`), puis tout se passe dans le répertoire asr.
+Sur desktop, récupérer le code source de pynab avec git (`git clone https://github.com/nabaztag2018/pynab`), puis tout se passe dans le répertoire `asr`.
 
-Il s’agit de modifier le fichier [`nabaztag-grammar-fr.jsgf`](../../blob/master/asr/nabaztag-grammar-fr.jsgf) pour adapter la grammaire aux nouvelles commandes, et éventuellement de compléter le fichier dict-fr-nabaztag.ipa pour ajouter les nouveaux mots.
+    git clone https://github.com/nabaztag2018/pynab
+    cd asr
+
+Il s’agit de modifier le fichier [`nabaztag-grammar-fr.jsgf`](../../blob/master/asr/nabaztag-grammar-fr.jsgf) pour adapter la grammaire aux nouvelles commandes, et éventuellement de compléter le fichier [`dict-fr-nabaztag.ipa`](../../blob/master/asr/dict-fr-nabaztag.ipa) pour ajouter les nouveaux mots.
 
 Ici, on modifie le début de `nabaztag-grammar-fr.jsgf` pour ajouter `<airquality>` dans la règle `<control>` :
 
@@ -30,7 +33,7 @@ Et on ajoute la règle suivante :
         | c'est pas un peu pollué [<date>]
         ;
 
-Il faut également ajouter les nouveaux mots dans le lexique dict-fr-nabaztag.ipa. On peut récupérer les prononciations dans un dictionnaire beaucoup plus complet à cette adresse :
+Il faut également ajouter les nouveaux mots dans le lexique `dict-fr-nabaztag.ipa`. On peut récupérer les prononciations dans un dictionnaire beaucoup plus complet à cette adresse :
 https://github.com/pguyot/zamia-speech/tree/master/data/src/dicts
 
 Par exemple il nous faut les nouveaux mots suivants :
@@ -43,9 +46,9 @@ Par exemple il nous faut les nouveaux mots suivants :
 
 Ensuite, on lance le script `adapt-model.sh` avec le paramètre `fr` qui fait tout le boulot, en s’appuyant sur [zamia-speech](https://github.com/gooofy/zamia-speech). S’il manque des mots dans le lexique, le script échouera et il est possible de les rajouter et de le relancer.
 
-    `sh adapt-model.sh fr`
+    sh adapt-model.sh fr
 
-Au final, ce script génère le modèle sous une forme compressée (en .tar.xz). Il s’agit ensuite de le copier sur le lapin dans `/opt/kaldi/model` puis de modifier la configuration dans `nabd/asr.py` pour utiliser ce nouveau modèle.
+Au final, ce script génère le modèle sous une forme compressée (en .tar.xz). Il s’agit ensuite de le copier sur le lapin, de le décompresser dans `/opt/kaldi/model` puis de modifier la configuration dans `nabd/asr.py` pour utiliser ce nouveau modèle.
 
 Le modèle de reconnaissance vocale en anglais est spécialisé de la même manière.
 
