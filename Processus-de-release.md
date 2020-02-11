@@ -61,4 +61,6 @@ git push --tags
 
 8. Rédiger les notes.
 
-    git log vAncienneRelease..vNouvelleRelease
+```
+git log vAncienneRelease..vNouvelleRelease
+```
