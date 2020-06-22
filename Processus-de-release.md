@@ -43,7 +43,7 @@ git reset --hard SHA1
 
 ```
 git checkout release
-git merge release
+git merge releng
 git push
 ```
 
