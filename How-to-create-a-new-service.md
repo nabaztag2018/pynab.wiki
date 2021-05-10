@@ -1,6 +1,8 @@
 
 This tutorial is based on the **nabairqualityd** service to show you how to create a service that will display visual messages on the rabbit as well as play a sound when triggered by a voice command. I'll also show you how to configure the service on the admin page.
 
+To start, it's a good idea to read [CONTRIBUTING](https://github.com/nabaztag2018/pynab/blob/master/CONTRIBUTING.md), it gives some information if you want to publish your developpement.
+
 
 # Create the django app
 
@@ -88,7 +90,7 @@ Once you've done everything, you need to perform a few actions to tell Django to
 
 (YourNewService.service : you can modify the nabairquailityd.service, it tells systemctl how to launch your service at boot)
 
-You can also clean up your code with black : ./venv/bin/black -l 79 -t py37 <YourNewServided>/*.py
+You can also clean up your code with black : ./venv/bin/black -l 79 -t py37 <YourNewServided>/*.py or use ./venv/bin/pre-commit (as mentionned in CONTRIBUTING.md)
 
 `python manage.py makemigrations`
 
