@@ -8,9 +8,9 @@ git merge master
 git push
 ```
 
-2. Attendre que Travis génère l'image pre-release de test, visible dans les brouillons.
+2. Attendre que Github Actions génère l'image pre-release de test, visible dans les brouillons.
 
-https://travis-ci.org/nabaztag2018/pynab/builds
+https://github.com/nabaztag2018/pynab/releases
 
 3. Tester l'image de pre-release. Éventuellement, revenir à l'étape #1.
 
@@ -57,7 +57,7 @@ git tag -a "vX.Y.Z"
 git push --tags
 ```
 
-7. Attendre que Travis génère l'image de release.
+7. Attendre que Github Actions génère l'image de release.
 
 8. Rédiger les notes.
 
