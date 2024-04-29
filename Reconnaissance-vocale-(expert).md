@@ -46,7 +46,7 @@ Par exemple il nous faut les nouveaux mots suivants :
 
 Ensuite, on lance le script `adapt-model.sh` avec le paramètre `fr` qui fait tout le boulot, en s’appuyant sur [zamia-speech](https://github.com/gooofy/zamia-speech). S’il manque des mots dans le lexique, le script échouera et il est possible de les rajouter et de le relancer.
 
-    sh adapt-model.sh fr
+    bash adapt-model.sh fr
 
 Au final, ce script génère le modèle sous une forme compressée (en .tar.xz). Il s’agit ensuite de le copier sur le lapin, de le décompresser dans `/opt/kaldi/model` puis de modifier la configuration dans `nabd/asr.py` pour utiliser ce nouveau modèle.
 
